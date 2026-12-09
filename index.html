@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>JavaScript Code Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">JS</div>
+      <div><p class="eyebrow">BELAJAR SAMBIL BERMAIN</p><h1>JavaScript Code Quest</h1></div>
+      <div class="top-score">⭐ <span id="totalScore">0</span></div>
+    </header>
 
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <span class="hero-tag">100 TANTANGAN KODE</span>
+        <h2>Lengkapi kode.<br><span>Naikkan levelmu.</span></h2>
+        <p>Asah pengetahuan JavaScript dengan melengkapi bagian kode yang hilang.</p>
+        <div class="hero-stats"><div><strong>4</strong><small>Tingkat</small></div><div><strong>25</strong><small>Soal / tingkat</small></div><div><strong>100</strong><small>Total soal</small></div></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">PILIH TANTANGAN</p><h2>Daftar tingkat</h2></div><span class="saved-label">Progres tersimpan</span></div>
+      <div id="levelList" class="level-list"></div>
+      <button id="resetProgress" class="text-button">Reset seluruh progres</button>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-heading">
+        <button id="backHome" class="back-button">← Kembali</button>
+        <span id="levelName" class="level-pill">TINGKAT 1</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-meta"><span id="questionCounter">Soal 1 dari 25</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div>
+      <div class="challenge-card">
+        <div class="challenge-top"><span class="challenge-label">LENGKAPI KODE</span><div class="timer">⏱ <span id="timerValue">30</span> detik</div></div>
+        <h2 id="questionPrompt"></h2>
+        <pre class="code-box"><code id="codeSnippet"></code></pre>
+        <label class="answer-label" for="answerInput">Ketik bagian kode yang hilang</label>
+        <input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tulis jawaban JavaScript...">
+        <div class="hint-row"><button id="hintButton" class="hint-button">💡 Lihat petunjuk</button><p id="hintText" class="hint-text hidden"></p></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <button id="submitAnswer" class="primary-button">Periksa jawaban</button>
+        <button id="nextQuestion" class="primary-button hidden">Soal berikutnya →</button>
+      </div>
+      <p class="game-note">Jawaban benar mendapat 10 poin. Jawaban salah tetap mendapat pembahasan.</p>
+    </section>
+
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-card">
+        <div class="result-icon">🏆</div><p class="eyebrow">TINGKAT SELESAI</p>
+        <h2 id="resultTitle">Hebat!</h2><p id="resultMessage"></p>
+        <div class="result-score"><strong id="levelScore">0</strong><span>poin tingkat ini</span></div>
+        <div class="result-stats"><div><strong id="correctCount">0</strong><small>Benar</small></div><div><strong id="wrongCount">0</strong><small>Perlu latihan</small></div><div><strong id="accuracy">0%</strong><small>Akurasi</small></div></div>
+        <button id="continueButton" class="primary-button">Kembali ke daftar tingkat</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
